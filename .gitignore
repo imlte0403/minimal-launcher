@@ -1,0 +1,21 @@
+.env
+node_modules
+# Environment files
+.env
+
+# Flutter/Dart related
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# macOS
+.DS_Store
+
+claude-task-master/

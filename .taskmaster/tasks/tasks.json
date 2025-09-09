@@ -1,0 +1,180 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Setup Android Project with Kotlin & Jetpack Compose",
+        "description": "Initialize new Android project with Kotlin, Jetpack Compose, and required dependencies",
+        "status": "done",
+        "dependencies": [],
+        "priority": "high",
+        "details": "Create new Android Studio project with:\n- Kotlin language\n- Jetpack Compose UI toolkit\n- Target SDK: Latest stable\n- Minimum SDK: API 26 (Android 8.0)\n- Add dependencies: Room, Firebase, Material Design\n- Configure gradle files for Compose",
+        "testStrategy": "Verify project builds successfully and basic Compose UI renders",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Initialize Android project (Kotlin, API 26+)",
+            "description": "Create a new Android Studio project: Kotlin, Minimum SDK 26, latest Target SDK, Empty Activity",
+            "details": "",
+            "status": "done",
+            "dependencies": [],
+            "parentTaskId": 1
+          },
+          {
+            "id": 2,
+            "title": "Configure Gradle for Jetpack Compose",
+            "description": "Enable Compose in module build.gradle, set Kotlin compiler extension version, add composeOptions",
+            "details": "",
+            "status": "done",
+            "dependencies": [],
+            "parentTaskId": 1
+          },
+          {
+            "id": 3,
+            "title": "Add core dependencies (Room, Firebase, Material)",
+            "description": "Add Room, Firebase BOM + Analytics/Crashlytics, Material3 to Gradle",
+            "details": "",
+            "status": "done",
+            "dependencies": [],
+            "parentTaskId": 1
+          },
+          {
+            "id": 4,
+            "title": "Create basic Compose UI & Material3 theme",
+            "description": "Set up MaterialTheme, Scaffold, sample composable, verify preview/build",
+            "details": "",
+            "status": "done",
+            "dependencies": [],
+            "parentTaskId": 1
+          },
+          {
+            "id": 5,
+            "title": "Verify build & run",
+            "description": "Sync Gradle, run on emulator/device, confirm basic UI renders",
+            "details": "",
+            "status": "done",
+            "dependencies": [],
+            "parentTaskId": 1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Setup Database Schema with Room ORM",
+        "description": "Create SQLite database schema using Room for storing app data",
+        "status": "in-progress",
+        "dependencies": [
+          1
+        ],
+        "priority": "high",
+        "details": "Design and implement:\n- Todo entity for daily tasks\n- FavoriteApp entity for user's preferred apps\n- NotificationCard entity for categorized notifications\n- Database configuration with Room\n- DAO interfaces for CRUD operations",
+        "testStrategy": "Unit tests for database operations and entity validation"
+      },
+      {
+        "id": 3,
+        "title": "Create Main Launcher Screen UI",
+        "description": "Build minimal home screen with date, weather, todos, and favorite apps",
+        "status": "done",
+        "dependencies": [
+          1
+        ],
+        "priority": "high",
+        "details": "Implement Compose UI components:\n- Date and day display\n- Weather widget (placeholder initially)\n- Simple todo list view\n- Grid of favorite apps (3-8 apps)\n- Clean black/white design theme\n- Responsive layout for different screen sizes",
+        "testStrategy": "UI tests for layout rendering and component interactions"
+      },
+      {
+        "id": 4,
+        "title": "Integrate Weather API (OpenWeatherMap)",
+        "description": "Connect to OpenWeatherMap API to display current weather",
+        "status": "pending",
+        "dependencies": [
+          3
+        ],
+        "priority": "medium",
+        "details": "Implementation:\n- Register for OpenWeatherMap free API key\n- Create weather service class\n- Implement location permission handling\n- Display weather icon and temperature\n- Handle API errors gracefully\n- Cache weather data locally",
+        "testStrategy": "Integration tests for API calls and error handling"
+      },
+      {
+        "id": 5,
+        "title": "Implement Todo Management System",
+        "description": "Create functionality for adding, editing, and completing daily todos",
+        "status": "pending",
+        "dependencies": [
+          2,
+          3
+        ],
+        "priority": "medium",
+        "details": "Features:\n- Add new todo items\n- Mark todos as complete\n- Delete todos\n- Persist todos in Room database\n- Simple, clean todo UI\n- Daily reset functionality",
+        "testStrategy": "Unit tests for todo CRUD operations and persistence"
+      },
+      {
+        "id": 6,
+        "title": "Create Favorite Apps Selection & Launch",
+        "description": "Allow users to select and launch their favorite apps from home screen",
+        "status": "pending",
+        "dependencies": [
+          3
+        ],
+        "priority": "medium",
+        "details": "Implementation:\n- Query installed apps on device\n- Settings screen for app selection\n- Store favorite apps in database\n- Launch selected apps with intents\n- App icon loading and caching\n- Support for 3-8 favorite apps",
+        "testStrategy": "Test app discovery, selection persistence, and launching"
+      },
+      {
+        "id": 7,
+        "title": "Build Notification Cards Screen",
+        "description": "Create swipeable cards for categorized notifications (work/life/news)",
+        "status": "pending",
+        "dependencies": [
+          1,
+          2
+        ],
+        "priority": "medium",
+        "details": "Features:\n- Right swipe navigation from main screen\n- Card-based UI for notifications\n- Categories: Work, Life, News\n- Swipe-to-dismiss functionality\n- Smooth animations using Material Motion\n- Empty state handling",
+        "testStrategy": "UI tests for swipe gestures and card interactions"
+      },
+      {
+        "id": 8,
+        "title": "Implement Notification Collection System",
+        "description": "Collect and categorize device notifications using NotificationListener",
+        "status": "pending",
+        "dependencies": [
+          7
+        ],
+        "priority": "medium",
+        "details": "System integration:\n- Request NotificationListener permission\n- Monitor incoming notifications\n- Categorize notifications automatically\n- Store notifications in database\n- Handle email and news app notifications\n- Privacy-conscious data handling",
+        "testStrategy": "Test notification capture and categorization accuracy"
+      },
+      {
+        "id": 9,
+        "title": "Add App Lock & Usage Statistics",
+        "description": "Implement app locking functionality and usage tracking features",
+        "status": "pending",
+        "dependencies": [
+          6
+        ],
+        "priority": "low",
+        "details": "Features:\n- App lock with PIN/biometric authentication\n- Usage time tracking per app\n- Daily usage reports\n- App usage statistics screen\n- Settings for lock configuration\n- Privacy and permission handling",
+        "testStrategy": "Test lock mechanism and usage data accuracy"
+      },
+      {
+        "id": 10,
+        "title": "Setup Firebase Analytics & Testing",
+        "description": "Integrate Firebase for crash reporting and usage analytics",
+        "status": "pending",
+        "dependencies": [
+          1
+        ],
+        "priority": "low",
+        "details": "Firebase integration:\n- Add Firebase SDK and Crashlytics\n- Configure analytics events\n- Track key metrics: DAU, session length, card swipe rate\n- Set up crash reporting\n- Test analytics data collection\n- Ensure GDPR compliance",
+        "testStrategy": "Verify analytics events and crash reporting functionality"
+      }
+    ],
+    "metadata": {
+      "created": "2025-09-09T07:54:30.000Z",
+      "updated": "2025-09-09T08:29:45.467Z",
+      "description": "Tasks for Minimal Launcher Android App Development",
+      "projectName": "Minimal Launcher",
+      "totalTasks": 10
+    }
+  }
+}
